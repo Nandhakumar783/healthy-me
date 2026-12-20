@@ -12,10 +12,9 @@
 <meta name="apple-mobile-web-app-title" content="Healthy Me">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(fonts/baloo-2-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2) format("woff2")}@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Nunito";font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}</style>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff4f8,#1c1220);--card:light-dark(rgba(255,255,255,.58),rgba(255,255,255,.07));--solid:light-dark(rgba(255,255,255,.78),rgba(44,26,48,.75));--ink:light-dark(#4a2639,#fbe9f1);--mute:light-dark(#a07890,#c9a5b8);--line:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));--pink:light-dark(#e8679b,#ff9cc4);--soft:light-dark(rgba(255,205,224,.6),rgba(255,130,185,.18));--grad:linear-gradient(135deg,#f27aa9,#c58cf0);--sh:0 10px 34px light-dark(rgba(232,103,155,.2),rgba(0,0,0,.45));--glass:blur(18px) saturate(170%)}
+:root{color-scheme:light dark;--bg:light-dark(#fff4f8,#1c1220);--card:light-dark(rgba(255,255,255,.58),rgba(255,255,255,.07));--solid:light-dark(rgba(255,255,255,.78),rgba(44,26,48,.75));--ink:light-dark(#4a2639,#fbe9f1);--mute:light-dark(#8a5d74,#cdaabd);--line:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));--pink:light-dark(#e8679b,#ff9cc4);--soft:light-dark(rgba(255,205,224,.6),rgba(255,130,185,.18));--grad:linear-gradient(135deg,#f27aa9,#c58cf0);--sh:0 10px 34px light-dark(rgba(232,103,155,.2),rgba(0,0,0,.45));--glass:blur(18px) saturate(170%)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);background-image:radial-gradient(40% 30% at 10% 20%,light-dark(#ffd3e4,#4a1f3a) 0,transparent 70%),radial-gradient(45% 35% at 95% 45%,light-dark(#e6d9ff,#2d2050) 0,transparent 70%),radial-gradient(40% 30% at 20% 85%,light-dark(#ffe3d3,#3e2230) 0,transparent 70%),radial-gradient(35% 25% at 85% 95%,light-dark(#ffd6ec,#43203c) 0,transparent 70%);background-attachment:fixed;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;font-weight:600;overflow-x:clip;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
@@ -119,7 +118,8 @@ header::after{width:160px;height:160px;left:-50px;bottom:-40px;background:rgba(2
 .ex{margin-top:10px;display:flex;align-items:center;gap:14px;padding:14px;text-align:left;width:100%}
 .ex.on{background:var(--soft);border-color:var(--pink)}
 .ex .tx{flex:1}.ex small{display:block;font-size:12px;color:var(--mute);font-weight:800}.ex .tx b{font-size:16px;line-height:1.25;display:block}
-.tip{margin-top:22px;padding:18px;background:linear-gradient(135deg,light-dark(rgba(255,224,236,.8),#5a2a48),light-dark(rgba(239,226,255,.8),#3a2c62));display:flex;gap:14px;align-items:center}
+.note{margin-top:22px;padding:4px 16px}.note summary{min-height:52px;display:flex;align-items:center;gap:8px;font-family:"Baloo 2";font-size:20px;font-weight:800;cursor:pointer;list-style:none}.note summary::-webkit-details-marker{display:none}.note summary::after{content:"+";margin-left:auto;color:var(--pink);font-size:24px}.note[open] summary::after{content:"–"}.note textarea{margin-bottom:14px}
+.tip{margin-top:14px;padding:18px;background:linear-gradient(135deg,light-dark(rgba(255,224,236,.8),#5a2a48),light-dark(rgba(239,226,255,.8),#3a2c62));display:flex;gap:14px;align-items:center}
 .tip b{font-family:"Baloo 2";font-size:19px;display:block;line-height:1.1}.tip p{margin:2px 0 0;font-size:15px}
 </style>
 <div id="vHome" class="view">
@@ -146,8 +146,7 @@ header::after{width:160px;height:160px;left:-50px;bottom:-40px;background:rgba(2
   <div class="wcard g" id="water"></div>
   <div class="habits" id="habits"></div>
   <button class="ex g" id="exBtn"></button>
-  <h2>Note for today</h2>
-  <textarea id="dayNote" rows="2" placeholder="Anything to remember? e.g. ate out, felt bloated, extra walk"></textarea>
+  <details class="note g" id="noteBox"><summary>Note for today <span class="small" id="noteHint"></span></summary><textarea id="dayNote" rows="3" placeholder="Anything to remember? e.g. ate out, felt bloated, extra walk"></textarea></details>
   <div class="tip g" id="tip"></div>
 </div>
 </div>
@@ -301,7 +300,7 @@ header::after{width:160px;height:160px;left:-50px;bottom:-40px;background:rgba(2
   </div>
   <p class="hint">Records are saved on this phone, in this app. Use Backup before changing phones.</p>
   <details class="g" style="padding:14px 16px;margin-top:16px"><summary style="font-weight:800;cursor:pointer">Photo credits</summary><p class="hint">Food photos from Wikimedia Commons, used under their Creative Commons or public-domain licences.</p><ul class="hint" style="padding-left:18px"><li><a href="https://commons.wikimedia.org/wiki/File:01_-_A_red_apple_with_heart-shaped_patch_on_a_plate.jpg">01 - A red apple with heart-shaped patch on a plate</a> — Runologe, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Chapati_1.jpg">Chapati 1</a> — Gaurav Dhwaj Khadka, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Curd_Rice_(Mosaranna)_2.jpg">Curd Rice (Mosaranna) 2</a> — Yakshitha, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Masala_Dosa_with_Sambar_and_Chutney.jpg">Masala Dosa with Sambar and Chutney</a> — Vanshiikaa, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Idlis_with_Sambar_and_Coconut_Chutney.JPG">Idlis with Sambar and Coconut Chutney</a> — Mdsmds0, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:A_glass_of_milk.jpg">A glass of milk</a> — Ngophuongthanh, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Fruit_and_Honey_French_Oatmeal_2.jpg">Fruit and Honey French Oatmeal 2</a> — Bajinra, CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Ven_pongal_with_sambar_and_chutney.jpg">Ven pongal with sambar and chutney</a> — Shafana jasmine, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Dal_bhat.jpg">Dal bhat</a> — Gaurav Dhwaj Khadka, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Sundal_cooked_with_onion_and_spices.jpg">Sundal cooked with onion and spices</a> — Parthipan Skp, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Cabbage_uttapam.JPG">Cabbage uttapam</a> — Akankshyap18, CC BY-SA 4.0</li></ul></details>
-  <p class="hint" style="text-align:center;margin-top:18px">Healthy Me · v2026.12.20-1759</p>
+  <p class="hint" style="text-align:center;margin-top:18px">Healthy Me · v2026.12.20-2144</p>
 </div>
 </div>
 
@@ -332,6 +331,10 @@ header::after{width:160px;height:160px;left:-50px;bottom:-40px;background:rgba(2
 .slotpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);background:light-dark(#4a2639,#fbe9f1);color:light-dark(#fff,#4a2639);padding:10px 18px;border-radius:99px;font-weight:800;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1}
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px}
+#tUndo{background:var(--grad);color:#fff;border-radius:99px;min-height:36px;padding:0 14px;font-weight:800}
+.conf{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;z-index:25;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
 .alert{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));max-width:600px;margin:0 auto;z-index:15;padding:14px;display:flex;gap:12px;align-items:center;background:var(--solid);box-shadow:var(--sh);animation:drop .35s ease}
 .alert[hidden]{display:none}
 @keyframes drop{from{transform:translateY(-30px);opacity:0}}
@@ -488,7 +491,7 @@ const t12=t=>{let [h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const mealT=k=>st.times[k];
 let cur=clampN(todayN()),weekSel=wk(cur),shopW=Math.min(3,wk(cur)),ciW=Math.min(3,wk(cur)),view='Home',pseg='week',rseg='rep',repP='all',libSlot='b',libTag='All',openLog=null;
-const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)};
+let undoFn=null;const toast=(t,u)=>{const e=$('toast');e.textContent=t;undoFn=u||null;if(u){const b=document.createElement('button');b.id='tUndo';b.textContent='Undo';e.append(' ',b)}e.classList.toggle('act',!!u);e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>{e.classList.remove('on');undoFn=null},u?4000:1800)};
 function ask(t,p,yes,yesLbl){$('dlgT').textContent=t;$('dlgP').textContent=p;$('dlgYes').textContent=yesLbl||'Yes';$('dlg').hidden=false;$('dlgYes').onclick=()=>{$('dlg').hidden=true;yes()};$('dlgNo').onclick=()=>{$('dlg').hidden=true};$('dlgNo').focus()}
 
 /* ================= SMART NUDGES ================= */
@@ -516,6 +519,7 @@ function nudges(){
   return out.filter(o=>!x.dis[o.id])}
 
 /* ================= HOME ================= */
+const due=k=>{const d=mins(mealT(k))-nowMin(),a=Math.abs(d),f=a>=60?Math.floor(a/60)+'h '+(a%60?a%60+'m':''):a+'m';return d>15?' · in '+f.trim():d<-30?' · '+f.trim()+' ago':' · now'};
 function nextMeal(n){const x=D(n),left=MAIN.filter(m=>!x.m[m.k]);if(n!==todayN())return left[0];const nm=nowMin();return left.find(m=>mins(mealT(m.k))+90>=nm)||left[0]}
 function renderHome(pop){
   const x=D(cur),dt=dateOf(cur),tn=todayN(),c=done(cur),hr=new Date().getHours(),nm=st.name?', '+esc(st.name):'';
@@ -527,7 +531,7 @@ function renderHome(pop){
   $('banner').innerHTML=tn<1?`<div class="banner"><span>Preview · Day 1 is ${fmt(startD(),{weekday:'short',day:'numeric',month:'short'})}</span></div>`:tn>DAYS?`<div class="banner"><span>All 30 days complete</span></div>`:cur!==tn?`<div class="banner"><span>Looking at day ${cur}</span><button data-go="${tn}">Back to today</button></div>`:'';
   const nx=nextMeal(cur);
   $('hero').className='hero g'+(pop?' pop':'');
-  $('hero').innerHTML=nx?`${dish((food(cur,nx.k)),110,BG[nx.k])}<div><div class="lab">${cur===tn?'Up next':'First open meal'} · ${nx.n} · ${t12(mealT(nx.k))}</div><h3>${food(cur,nx.k)}</h3><div class="why">${WHY[nx.k]}</div></div><div class="hbtn"><button class="btn" data-tk="${nx.k}">${tickSvg} I ate this</button><button class="btn2" data-pick="${nx.k}" data-day="${cur}">Change food</button></div>`
+  $('hero').innerHTML=nx?`${dish((food(cur,nx.k)),110,BG[nx.k])}<div><div class="lab">${nx.n} · ${t12(mealT(nx.k))}${cur===tn?due(nx.k):''}</div><h3>${food(cur,nx.k)}</h3><div class="why">${WHY[nx.k]}</div></div><div class="hbtn"><button class="btn" data-tk="${nx.k}">${tickSvg} I ate this</button><button class="btn2" data-pick="${nx.k}" data-day="${cur}">Swap food</button></div>`
     :`${art('heart',110,'#ffe4ee')}<div><div class="lab">All 5 meals done</div><h3>Lovely day of eating well!</h3><div class="why">Water, a walk and good sleep finish it off.</div></div>`;
   const nd=nudges();
   $('nudges').innerHTML=nd.length?nd.map(o=>`<div class="nd g${nd.length===1?' one':''}">${art(o.a,48,'#fff0f6')}<div><b>${o.t}</b><p>${esc(o.p)}</p><button class="btn2" data-nd="${o.act}" data-nid="${o.id}">${o.b}</button></div><button class="xx" data-dis="${o.id}" aria-label="Dismiss">×</button></div>`).join('')
@@ -538,11 +542,12 @@ function renderHome(pop){
   $('habits').innerHTML=HAB.map(h=>`<button class="hab g${x.h[h[0]]?' on':''}" data-hb="${h[0]}" aria-pressed="${!!x.h[h[0]]}">${art(h[2],40)}${x.h[h[0]]?'✓ ':''}${h[1]}</button>`).join('');
   const eb=$('exBtn');eb.className='ex g'+(x.h.ex?' on':'');eb.dataset.hb='ex';eb.setAttribute('aria-pressed',!!x.h.ex);
   eb.innerHTML=`${art('walk',52,'#ffe4ee')}<div class="tx"><small>Today's movement</small><b>${EX[dt.getDay()]}</b></div><span class="tick${x.h.ex?' on':''}">${tickSvg}</span>`;
-  if(document.activeElement!==$('dayNote'))$('dayNote').value=x.note||'';
+  if(document.activeElement!==$('dayNote')){$('dayNote').value=x.note||'';$('noteHint').textContent=x.note?'· saved':'';}
   const t=TIPS[(cur-1)%TIPS.length];
   $('tip').innerHTML=`${art(t[2],56)}<div><b>Tip · ${t[0]}</b><p>${t[1]}</p></div>`;
 }
 
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=['#f27aa9','#c58cf0','#ffd36e','#7fb8f0','#ffb4cf'];for(let i=0;i<28;i++){const e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=c[i%5];e.style.animationDelay=Math.random()*.4+'s';e.style.animationDuration=1.2+Math.random()*.8+'s';document.body.append(e);setTimeout(()=>e.remove(),2600)}}
 /* ================= PLAN ================= */
 function renderPlan(){
   [...$('planSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.pseg===pseg));
@@ -681,7 +686,7 @@ function ics(){
 
 /* ================= TOURS ================= */
 const TOURS={
-home:[['#hero','Your next meal','The meal that\'s due now. Tap “I ate this” right after eating — or “Change food” if you had something similar.'],['#strip','Your week','Tap any day to see its meals. The dot fills as meals get ticked.'],['#nudges','Smart reminders','Helpful cards appear at the right time: pack lunch, soak rajma, drink water, missed meals. Swipe sideways.'],['#meals','Today\'s plate','All six meals in order. Tap the circle to tick it, tap the meal to swap it.'],['#mood','Mood','One tap a day. It shows up in your report.'],['#water','Water','Tap a glass to fill up to it.'],['#tabs','Everything else','Plan your week, shop, see records, and set reminders from here.']],
+home:[['#hero','Your next meal','The meal that\'s due now. Tap “I ate this” right after eating — or “Swap food” if you had something similar.'],['#strip','Your week','Tap any day — or swipe the pink header left and right — to move between days.'],['#nudges','Smart reminders','Helpful cards appear at the right time: pack lunch, soak rajma, drink water, missed meals. Swipe sideways.'],['#meals','Today\'s plate','All six meals in order. Tap the circle to tick it, tap the meal to swap it.'],['#mood','Mood','One tap a day. It shows up in your report.'],['#water','Water','Tap a glass to fill up to it.'],['#tabs','Everything else','Plan your week, shop, see records, and set reminders from here.']],
 plan:[['#planSeg','Two ways to plan','Week planner shows every day. Food library lists every dish that fits.'],['#wkChips','Pick a week','Jump between the four weeks and the last two days.'],['#weekList .pr','Change any meal','Opens the food picker with similar dishes. Filter by quick, protein or budget.'],['#resetWeek','Back to the plan','Undo all swaps for the week in one tap.']],
 shop:[['#shopWeeks','Weekly lists','Each week of the plan has its own list.'],['#shopList .item','Tick while shopping','Tap an item when it\'s in the basket. The bar fills up.'],['#addItem','Add your own','Lemons, curry leaves, anything else — add it here.']],
 rec:[['#recSeg','Three kinds of records','Report shows the big picture, Daily log shows each day, Check-in is the weekly feeling score.'],['#repPer','Pick a period','All days, this week or any one week.'],['#kpis','At a glance','How much of the plan is followed, the streak, water and movement.'],['#copyRep','Share it','Copies a short summary for family or a doctor.']],
@@ -722,10 +727,11 @@ function render(p){({Home:renderHome,Plan:renderPlan,Shop:renderShop,Rec:renderR
 /* ================= EVENTS ================= */
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t||t.disabled)return;const q=t.dataset;
+  if(t.id==='tUndo'){const f=undoFn;undoFn=null;$('toast').classList.remove('on');if(f)f();return}
   if(q.tab){show(q.tab);return}
   if(q.tr){if(q.tr==='next'){if(tour.i<tour.steps.length-1){tour.i++;stepTour()}else endTour()}else if(q.tr==='back'){tour.i--;stepTour()}else endTour();return}
   if(q.tour){startTour(q.tour);return}
-  if(q.tk){const x=D(cur);x.m[q.tk]=!x.m[q.tk];if(x.m[q.tk])x.t[q.tk]=Date.now();save();if(x.m[q.tk]){const c=done(cur);toast(c>=5?'All meals done today — amazing!':'Nice — '+c+' of 5 done')}renderHome(true)}
+  if(q.tk){const x=D(cur),k=q.tk,n=cur;x.m[k]=!x.m[k];if(x.m[k])x.t[k]=Date.now();save();if(x.m[k]){const c=done(n);toast(c>=5?'All 5 meals done!':'Nice — '+c+' of 5 done',()=>{const y=D(n);y.m[k]=false;delete y.t[k];save();renderHome()});if(c>=5&&MAIN.some(m=>m.k===k))confetti()}renderHome(true)}
   else if(q.pick){openPick(q.pick,+q.day)}
   else if(q.ptag){openPick(pk.k,pk.n,q.ptag)}
   else if(q.food){const f=decodeURIComponent(q.food),x=D(pk.n);if(f===plan(pk.n)[pk.k])delete x.s[pk.k];else x.s[pk.k]=f;save();closeSheet();toast('Changed to '+f);render()}
@@ -776,6 +782,7 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.dataset.time&&t.value){st.times[t.dataset.time]=t.value;save();toast('Time saved')}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(view==='Home')renderHome();checkAlerts()}});
 
+{let sx=null,sy=0;const H=document.querySelector('header');H.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});H.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const n=clampN(cur+(dx<0?1:-1));if(n!==cur){cur=n;weekSel=wk(cur);renderHome()}}},{passive:true})}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 renderHome();
 if(!st.onb)openOnb();else setTimeout(checkAlerts,1500);
